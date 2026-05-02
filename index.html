@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sakin — Breathe. Remember. Continue.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --navy: #0d1220;
+  --navy-light: #1a2338;
+  --purple-glow: rgba(107,79,160,0.2);
+  --gold: #c9a96e;
+  --white-60: rgba(255,255,255,0.6);
+  --white-30: rgba(255,255,255,0.3);
+  --white-10: rgba(255,255,255,0.08);
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; font-weight: 300; background: var(--navy); color: #fff; overflow-x: hidden; }
+
+.stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.star { position: absolute; border-radius: 50%; background: white; animation: twinkle var(--d,3s) ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: var(--a1,.2); } to { opacity: var(--a2,.8); } }
+
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 24px 48px; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(180deg, rgba(13,18,32,0.95) 0%, transparent 100%); }
+.nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300; letter-spacing: 0.2em; }
+.nav-logo small { font-size: 11px; letter-spacing: 0.12em; color: var(--white-60); display: block; margin-top: 1px; }
+.nav-link { font-size: 12px; letter-spacing: 0.1em; color: var(--white-60); text-decoration: none; }
+.nav-link:hover { color: #fff; }
+
+.hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 120px 24px 80px; z-index: 1; }
+.moon-wrap { position: relative; margin-bottom: 56px; display: inline-block; }
+.ring { position: absolute; border-radius: 50%; border: 0.5px solid rgba(201,169,110,0.1); top: 50%; left: 50%; transform: translate(-50%,-50%); animation: ringPulse 4s ease-in-out infinite; pointer-events: none; }
+.ring-1 { width: 280px; height: 280px; }
+.ring-2 { width: 420px; height: 420px; border-color: rgba(201,169,110,0.05); animation-delay: 1.5s; }
+@keyframes ringPulse { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
+.moon { width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f5e6c8, #c9a96e 45%, #8b6914 80%, #3a2a08); box-shadow: 0 0 60px rgba(201,169,110,0.12); animation: float 6s ease-in-out infinite; position: relative; }
+.moon-crater { position: absolute; border-radius: 50%; background: rgba(0,0,0,0.12); }
+.crater-1 { width: 30px; height: 30px; top: 28px; left: 36px; }
+.crater-2 { width: 18px; height: 18px; top: 74px; left: 92px; }
+.crater-3 { width: 12px; height: 12px; top: 50px; left: 110px; }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+.eyebrow { font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; opacity: 0; animation: fadeUp 1s 0.1s ease forwards; }
+.hero-arabic { font-size: clamp(24px,4vw,44px); color: rgba(255,255,255,0.92); text-shadow: 0 0 50px rgba(255,255,255,0.25); margin-bottom: 36px; line-height: 1.7; direction: rtl; font-family: 'Amiri','Arial Unicode MS',serif; opacity: 0; animation: fadeUp 1s 0.25s ease forwards; }
+h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(38px,5.5vw,68px); line-height: 1.15; margin-bottom: 22px; opacity: 0; animation: fadeUp 1s 0.4s ease forwards; }
+h1 em { font-style: italic; color: var(--gold); }
+.hero-sub { font-size: clamp(14px,1.6vw,16px); color: var(--white-60); line-height: 1.85; max-width: 400px; margin: 0 auto 44px; opacity: 0; animation: fadeUp 1s 0.55s ease forwards; }
+.badge { display: inline-flex; align-items: center; gap: 8px; border: 0.5px solid rgba(201,169,110,0.25); border-radius: 100px; padding: 11px 26px; font-size: 12px; letter-spacing: 0.1em; color: var(--gold); background: rgba(201,169,110,0.04); opacity: 0; animation: fadeUp 1s 0.7s ease forwards; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.3; } }
+@keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+
+.line { width: 1px; height: 72px; background: linear-gradient(180deg, transparent, rgba(201,169,110,0.25), transparent); margin: 0 auto; position: relative; z-index: 1; }
+
+section { position: relative; z-index: 1; }
+.inner { max-width: 880px; margin: 0 auto; padding: 96px 24px; }
+.s-label { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; display: block; }
+h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(26px,3.5vw,44px); line-height: 1.25; margin-bottom: 18px; }
+.s-body { font-size: 15px; color: var(--white-60); line-height: 1.9; max-width: 500px; }
+
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); margin-top: 60px; border: 0.5px solid var(--white-10); border-radius: 16px; overflow: hidden; gap: 0.5px; background: var(--white-10); }
+.step { padding: 36px 28px; background: var(--navy-light); transition: background .3s; }
+.step:hover { background: rgba(107,79,160,0.14); }
+.step-n { font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 300; color: rgba(201,169,110,0.18); line-height: 1; margin-bottom: 18px; }
+.step-t { font-size: 14px; font-weight: 400; margin-bottom: 8px; }
+.step-b { font-size: 13px; color: var(--white-60); line-height: 1.7; }
+
+.split { display: flex; align-items: center; gap: 72px; flex-wrap: wrap; }
+.split-text { flex: 1; min-width: 240px; }
+.split-text .s-body { max-width: 360px; }
+
+.phone { width: 210px; height: 420px; border: 1.5px solid rgba(255,255,255,0.1); border-radius: 34px; background: linear-gradient(160deg, #1e2b42 0%, #0d1220 100%); padding: 18px 14px; box-shadow: 0 0 60px rgba(107,79,160,0.12), inset 0 1px 0 rgba(255,255,255,0.05); flex-shrink: 0; }
+.p-notch { width: 52px; height: 5px; background: rgba(255,255,255,0.12); border-radius: 100px; margin: 0 auto 18px; }
+.p-logo { font-family: 'Cormorant Garamond',serif; font-size: 12px; letter-spacing: .14em; color: rgba(255,255,255,.45); text-align:center; margin-bottom:3px; }
+.p-tag { font-size:7px; letter-spacing:.08em; color:rgba(255,255,255,.2); text-align:center; margin-bottom:22px; }
+.p-arabic { font-size:17px; color:rgba(255,255,255,.88); text-shadow:0 0 16px rgba(255,255,255,.35); text-align:center; direction:rtl; font-family:'Amiri',serif; line-height:1.7; margin-bottom:18px; }
+.p-tabs { display:flex; justify-content:center; gap:6px; margin-bottom:14px; }
+.p-tab { font-size:7px; padding:3px 9px; border:0.5px solid rgba(255,255,255,.18); border-radius:100px; color:rgba(255,255,255,.5); }
+.p-trans { font-size:8.5px; color:rgba(255,255,255,.45); text-align:center; line-height:1.6; padding:0 6px; margin-bottom:28px; }
+.p-btn { display:block; background:rgba(255,255,255,.09); border:0.5px solid rgba(255,255,255,.12); border-radius:100px; padding:9px; text-align:center; font-size:9px; color:rgba(255,255,255,.75); margin-bottom:10px; }
+.p-em { font-size:7.5px; color:rgba(255,255,255,.2); text-align:center; }
+
+.gives-wrap { border-top: 0.5px solid var(--white-10); border-bottom: 0.5px solid var(--white-10); }
+.gives-inner { max-width:640px; margin:0 auto; padding:96px 24px; text-align:center; }
+.gives-num { font-family:'Cormorant Garamond',serif; font-size:clamp(80px,14vw,130px); font-weight:300; color:transparent; -webkit-text-stroke: 1px rgba(201,169,110,0.18); line-height:1; margin-bottom:28px; }
+.gives-body { font-size:15px; color:var(--white-60); line-height:1.9; max-width:440px; margin:0 auto 40px; }
+.charity-row { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+.pill { display:flex; align-items:center; gap:8px; border:0.5px solid var(--white-10); border-radius:100px; padding:10px 20px; font-size:12px; color:var(--white-60); background:var(--white-10); }
+.pill-dot { width:6px; height:6px; border-radius:50%; background:var(--gold); opacity:.5; }
+
+footer { padding:56px 24px; text-align:center; border-top:0.5px solid var(--white-10); }
+.f-logo { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:300; letter-spacing:.2em; margin-bottom:6px; }
+.f-arabic { font-size:13px; color:var(--white-30); margin-bottom:22px; font-family:'Amiri',serif; }
+.f-links { display:flex; justify-content:center; gap:28px; flex-wrap:wrap; margin-bottom:20px; }
+.f-links a { font-size:12px; letter-spacing:.06em; color:var(--white-30); text-decoration:none; }
+.f-links a:hover { color:var(--white-60); }
+.f-copy { font-size:11px; color:rgba(255,255,255,.12); letter-spacing:.05em; }
+
+@media(max-width:640px) {
+  nav { padding:18px 20px; }
+  .split { flex-direction:column; align-items:center; text-align:center; }
+  .split-text .s-body { max-width:100%; }
+}
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<nav>
+  <div class="nav-logo">Sakin <small>ساكن</small></div>
+  <a href="mailto:sakinteamapp@gmail.com" class="nav-link">Contact</a>
+</nav>
+
+<section class="hero">
+  <p class="eyebrow">Now available on the App Store</p>
+  <div class="moon-wrap">
+    <div class="ring ring-1"></div>
+    <div class="ring ring-2"></div>
+    <div class="moon">
+      <div class="moon-crater crater-1"></div>
+      <div class="moon-crater crater-2"></div>
+      <div class="moon-crater crater-3"></div>
+    </div>
+  </div>
+  <div class="hero-arabic">اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ</div>
+  <h1>Breathe. <em>Remember.</em> Continue.</h1>
+  <p class="hero-sub">An Islamic digital wellness app.<br>A moment of remembrance before every distraction.</p>
+  <div class="badge"><div class="dot"></div>Download on the App Store</div>
+</section>
+
+<div class="line"></div>
+
+<section>
+  <div class="inner" style="text-align:center;">
+    <span class="s-label">How it works</span>
+    <h2>Your phone is full of distractions.<br>What if it could also be a source of remembrance?</h2>
+    <p class="s-body" style="margin:0 auto;">Sakin intercepts distracting apps with a beautiful du'a — a calm, intentional pause that reconnects you to Allah before you continue.</p>
+    <div class="steps">
+      <div class="step"><div class="step-n">01</div><div class="step-t">Choose your apps</div><div class="step-b">Pick which apps to pause — Instagram, TikTok, YouTube, and more.</div></div>
+      <div class="step"><div class="step-n">02</div><div class="step-t">See a du'a</div><div class="step-b">A beautiful supplication appears before it opens. With Arabic, translation, and context.</div></div>
+      <div class="step"><div class="step-n">03</div><div class="step-t">Continue with intention</div><div class="step-b">Your apps unlock for your session. The cycle restarts. Every open, a moment of remembrance.</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="inner">
+    <div class="split">
+      <div class="split-text">
+        <span class="s-label">The experience</span>
+        <h2>Not a blocker.<br>A breath.</h2>
+        <p class="s-body">Every time you open a paused app, Sakin shows you a du'a from the Qur'an and Sunnah — with its full meaning and context. A reminder, not a restriction.</p>
+      </div>
+      <div class="phone">
+        <div class="p-notch"></div>
+        <div class="p-logo">Sakin</div>
+        <div class="p-tag">Breathe. Remember. Continue.</div>
+        <div class="p-arabic">اللَّهُمَّ أَعِنِّي<br>عَلَى ذِكْرِكَ</div>
+        <div class="p-tabs"><div class="p-tab">Translation</div><div class="p-tab">Transliteration</div></div>
+        <div class="p-trans">O Allah, help me remember You,<br>thank You, and worship You well.</div>
+        <div class="p-btn">Continue</div>
+        <div class="p-em">Emergency Access</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gives-wrap">
+  <div class="gives-inner">
+    <span class="s-label">Sakin Gives</span>
+    <div class="gives-num">15%</div>
+    <h2>Every subscription gives back.</h2>
+    <p class="gives-body">15% of all profits go to charity — to support the ummah and those in need. This is a founding principle of Sakin, not a marketing line.</p>
+    <div class="charity-row">
+      <div class="pill"><div class="pill-dot"></div>Islamic Relief</div>
+      <div class="pill"><div class="pill-dot"></div>Human Appeal</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo">Sakin</div>
+  <div class="f-arabic">ساكن</div>
+  <div class="f-links">
+    <a href="mailto:sakinteamapp@gmail.com">sakinteamapp@gmail.com</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+  </div>
+  <p class="f-copy">© 2026 Lunar Pixel Ltd. All rights reserved.</p>
+</footer>
+
+<script>
+const el = document.getElementById('stars');
+for(let i=0;i<130;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  const sz=Math.random()*1.8+0.4;
+  s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${(Math.random()*3+2).toFixed(1)}s;--a1:${(Math.random()*.25+.05).toFixed(2)};--a2:${(Math.random()*.5+.4).toFixed(2)};animation-delay:${(Math.random()*4).toFixed(1)}s`;
+  el.appendChild(s);
+}
+</script>
+</body>
+</html>
